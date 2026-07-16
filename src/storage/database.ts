@@ -60,6 +60,16 @@ export async function getAllMessages(): Promise<MessageMetadata[]> {
   return (await getDatabase()).getAll('messages');
 }
 
+export async function clearMessages(): Promise<void> {
+  await (await getDatabase()).clear('messages');
+}
+
+export async function removeMessages(ids: string[]): Promise<void> {
+  if (ids.length === 0) return;
+  const transaction = (await getDatabase()).transaction('messages', 'readwrite');
+  await Promise.all([...ids.map((id) => transaction.store.delete(id)), transaction.done]);
+}
+
 export async function putAction(action: ActionBatch): Promise<void> {
   await (await getDatabase()).put('actions', action);
 }
@@ -79,6 +89,24 @@ export async function putScan(scan: ScanCheckpoint): Promise<void> {
 
 export async function getScan(id: string): Promise<ScanCheckpoint | undefined> {
   return (await getDatabase()).get('scans', id);
+}
+
+export async function getLatestScan(): Promise<ScanCheckpoint | undefined> {
+  const scans = await (await getDatabase()).getAllFromIndex('scans', 'by-updated');
+  return scans.at(-1);
+}
+
+export async function clearScans(): Promise<void> {
+  await (await getDatabase()).clear('scans');
+}
+
+export async function putMetadataValue(key: string, value: unknown): Promise<void> {
+  await (await getDatabase()).put('metadata', { key, value });
+}
+
+export async function getMetadataValue<T>(key: string, fallback: T): Promise<T> {
+  const record = await (await getDatabase()).get('metadata', key);
+  return (record?.value as T | undefined) ?? fallback;
 }
 
 export async function clearLocalDatabase(): Promise<void> {

@@ -34,6 +34,13 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'system',
   reviewPeriodDays: 7,
   privacySafeManifest: false,
+  enabledRuleIds: [
+    'old-promotions',
+    'old-social',
+    'frequent-newsletters',
+    'large-old-messages',
+    'old-automated-notifications',
+  ],
   protection: {
     protectPrimary: true,
     recentDays: 30,
