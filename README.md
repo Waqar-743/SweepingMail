@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Waqar-743/SweepingMail/releases"><img src="https://img.shields.io/github/v/release/Waqar-743/SweepingMail?include_prereleases&label=release" alt="Latest release" /></a>
+  <a href="https://github.com/Waqar-743/SweepingMail/releases/latest"><img src="https://img.shields.io/github/v/release/Waqar-743/SweepingMail?label=release" alt="Latest release" /></a>
   <a href="https://waqar-743.github.io/SweepingMail/"><img src="https://img.shields.io/badge/website-live-6f962e" alt="Live website" /></a>
   <img src="https://img.shields.io/badge/distribution-manual%20Chrome%20install-ef7618" alt="Manual Chrome installation" />
 </p>
@@ -32,7 +32,7 @@ Visit the [Sweeping Mail website](https://waqar-743.github.io/SweepingMail/) for
 - Durable scan checkpoints that survive section changes and support pause/resume.
 - Deterministic cleanup rules with persisted enable/disable controls.
 - Protection checks for important, starred, primary, recent, sensitive, personal, sent, draft, spam, and trash messages.
-- Real Review Queue recommendations with exact-message preview and local action journaling.
+- Real Review Queue recommendations with exact-message confirmation and local action journaling.
 - Message-level `SweepingMail/Review` labeling through a safety gateway.
 - Real mailing-list grouping from `List-ID` and `List-Unsubscribe` headers.
 - Verified one-click unsubscribe with per-origin permission and a manual HTTPS fallback when a sender rejects the POST.
@@ -66,7 +66,7 @@ flowchart TB
     UI[React side panel] --> AUTH[Chrome Identity OAuth]
     UI --> SCAN[Metadata scanner]
     UI --> RULES[Deterministic rule engine]
-    UI --> GATE[Safety and preview gateway]
+    UI --> GATE[Safety and confirmation gateway]
     UI --> DB[(IndexedDB local stores)]
     AUTH --> GMAIL[(Gmail API)]
     SCAN --> GMAIL
@@ -107,7 +107,6 @@ SweepingMail/
 ├── docs/
 │   ├── IMPLEMENTATION_PLAN.md
 │   ├── MANUAL_INSTALL.md
-│   ├── QA_REPORT.md
 │   └── SAFETY_CONTRACT.md
 ├── img/                       # Public brand illustrations used by project docs
 ├── website/                   # SEO-ready GitHub Pages website
@@ -155,15 +154,11 @@ The Chrome Extension OAuth client must be registered for the extension ID shown 
 6. Connect Gmail, approve the requested `gmail.modify` access, and run a metadata scan.
 7. The Block action requests the additional `gmail.settings.basic` permission only when you use it.
 
-### Useful commands
+### Build commands
 
 ```powershell
 npm run dev          # Start the Vite development server
-npm run build        # Type-check and create the production extension bundle
-npm run lint         # Run ESLint
-npm run typecheck    # Run TypeScript project checks
-npm test             # Run the Vitest suite
-npm run test:watch   # Keep Vitest running during development
+npm run build        # Create the production extension bundle
 ```
 
 ## Gmail permissions
@@ -185,10 +180,10 @@ Both Gmail scopes are restricted Google scopes. For manual installation, each us
 The safety contract is treated as product architecture, not UI copy:
 
 - Permanent deletion endpoints are not implemented.
-- Scanning, preview, and automatic rules cannot modify Gmail.
+- Scanning, analysis, and automatic rules cannot modify Gmail.
 - Automatic rules stop at the Review label.
 - Protected messages override cleanup signals.
-- The selected message IDs must match the preview proof exactly.
+- The selected message IDs must match the confirmation proof exactly.
 - A durable journal checkpoint is written before a Gmail write begins.
 - Trash requires a separate confirmation.
 - Blocking affects future mail from an exact sender; it does not silently rewrite existing messages.
@@ -196,9 +191,7 @@ The safety contract is treated as product architecture, not UI copy:
 
 Read the complete contract in [docs/SAFETY_CONTRACT.md](docs/SAFETY_CONTRACT.md).
 
-## Testing and release status
-
-The complete manual-distribution build has automated coverage for safety decisions, rule precedence, unsubscribe eligibility and fallbacks, Gmail filter creation and deduplication, lint, type checking, and production bundling. The latest test notes are in [docs/QA_REPORT.md](docs/QA_REPORT.md).
+## Release and distribution
 
 The project is distributed from GitHub rather than the Chrome Web Store:
 
@@ -209,16 +202,7 @@ The project is distributed from GitHub rather than the Chrome Web Store:
 
 ## Contributing
 
-Small, focused changes are easiest to review. Before opening a pull request, run:
-
-```powershell
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
-
-Please avoid committing OAuth credential JSON, private keys, `.env` files, tokens, mailbox exports, or personal scan data.
+Contributions should preserve the local-first privacy model, explicit user confirmations, and exact-sender safety boundaries. Never commit OAuth credential JSON, private keys, `.env` files, tokens, mailbox exports, or personal scan data.
 
 ## Distribution and project status
 
