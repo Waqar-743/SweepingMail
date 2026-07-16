@@ -217,6 +217,6 @@ npm run build
 
 Please avoid committing OAuth credential JSON, private keys, `.env` files, tokens, mailbox exports, or personal scan data.
 
-## License and project status
+## License
 
-This repository is currently a public development preview while the product boundary, privacy documentation, and Google verification path are completed. Licensing and contribution terms will be finalized before the public release.
+This repository is fully opensource so feel free to use it for any purpose.
