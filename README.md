@@ -13,7 +13,6 @@
   <img src="https://img.shields.io/badge/status-under%20development-f0a14a" alt="Under development" />
 </p>
 
-> Sweeping Mail is under active development. This is an internal developer preview and has not yet completed Google OAuth verification or real-account release QA.
 
 ## The idea
 
