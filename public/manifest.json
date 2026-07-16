@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Sweeping Mail",
+  "description": "Review, restore, and safely clean Gmail without permanent deletion.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["identity", "sidePanel", "storage"],
+  "host_permissions": ["https://gmail.googleapis.com/*"],
+  "oauth2": {
+    "client_id": "REPLACE_WITH_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/gmail.modify"]
+  },
+  "background": {
+    "service_worker": "assets/service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Sweeping Mail",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

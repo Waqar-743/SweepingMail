@@ -1,0 +1,45 @@
+import type { AppSettings } from './types';
+
+export const SENSITIVE_PROTECTION_KEYWORDS = [
+  'receipt',
+  'invoice',
+  'payment',
+  'bank',
+  'transaction',
+  'otp',
+  'one-time password',
+  'password reset',
+  'security alert',
+  'verify your account',
+  'tax',
+  'insurance',
+  'legal notice',
+  'medical',
+  'job application',
+  'interview',
+  'offer letter',
+  'admission',
+  'university',
+  'exam',
+  'ticket',
+  'travel booking',
+  'visa',
+  'government',
+  'contract',
+];
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  schemaVersion: 1,
+  onboardingComplete: false,
+  theme: 'system',
+  reviewPeriodDays: 7,
+  privacySafeManifest: false,
+  protection: {
+    protectPrimary: true,
+    recentDays: 30,
+    senders: [],
+    domains: [],
+    labelIds: [],
+    keywords: SENSITIVE_PROTECTION_KEYWORDS,
+  },
+};
