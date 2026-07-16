@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Waqar-743/SweepingMail/releases"><img src="https://img.shields.io/github/v/release/Waqar-743/SweepingMail?include_prereleases&label=release" alt="Latest release" /></a>
-  <img src="https://img.shields.io/badge/status-under%20development-f0a14a" alt="Under development" />
+  <a href="https://github.com/Waqar-743/SweepingMail/releases/latest"><img src="https://img.shields.io/github/v/release/Waqar-743/SweepingMail?label=release" alt="Latest release" /></a>
+  <a href="https://waqar-743.github.io/SweepingMail/"><img src="https://img.shields.io/badge/website-live-6f962e" alt="Live website" /></a>
+  <img src="https://img.shields.io/badge/distribution-manual%20Chrome%20install-ef7618" alt="Manual Chrome installation" />
 </p>
-
 
 ## The idea
 
@@ -22,6 +22,8 @@ The extension turns Gmail metadata into a local, explainable workspace. It shows
 
 The visual language follows the same principle. The squirrel mascot is a small guide rather than a warning sign: curious, practical, and carrying the tools needed to make a messy inbox feel manageable.
 
+Visit the [Sweeping Mail website](https://waqar-743.github.io/SweepingMail/) for the full product story, privacy explanation, and visual installation guide.
+
 ## What works today
 
 - Gmail connection through `chrome.identity` and a Chrome Extension OAuth client.
@@ -30,7 +32,7 @@ The visual language follows the same principle. The squirrel mascot is a small g
 - Durable scan checkpoints that survive section changes and support pause/resume.
 - Deterministic cleanup rules with persisted enable/disable controls.
 - Protection checks for important, starred, primary, recent, sensitive, personal, sent, draft, spam, and trash messages.
-- Real Review Queue recommendations with exact-message preview and local action journaling.
+- Real Review Queue recommendations with exact-message confirmation and local action journaling.
 - Message-level `SweepingMail/Review` labeling through a safety gateway.
 - Real mailing-list grouping from `List-ID` and `List-Unsubscribe` headers.
 - Verified one-click unsubscribe with per-origin permission and a manual HTTPS fallback when a sender rejects the POST.
@@ -64,7 +66,7 @@ flowchart TB
     UI[React side panel] --> AUTH[Chrome Identity OAuth]
     UI --> SCAN[Metadata scanner]
     UI --> RULES[Deterministic rule engine]
-    UI --> GATE[Safety and preview gateway]
+    UI --> GATE[Safety and confirmation gateway]
     UI --> DB[(IndexedDB local stores)]
     AUTH --> GMAIL[(Gmail API)]
     SCAN --> GMAIL
@@ -104,8 +106,7 @@ SweepingMail/
 │   └── unsubscribe/           # Header detection, grouping, and actions
 ├── docs/
 │   ├── IMPLEMENTATION_PLAN.md
-│   ├── PUBLIC_RELEASE_CHECKLIST.md
-│   ├── QA_REPORT.md
+│   ├── MANUAL_INSTALL.md
 │   └── SAFETY_CONTRACT.md
 ├── img/                       # Public brand illustrations used by project docs
 ├── scripts/configure-oauth.mjs
@@ -113,7 +114,7 @@ SweepingMail/
 └── README.md
 ```
 
-## Installation and development
+## Manual installation and development
 
 ### Requirements
 
@@ -121,7 +122,7 @@ SweepingMail/
 - npm
 - Google Chrome 116 or newer
 - A Google Cloud project with the Gmail API enabled
-- A Chrome Extension OAuth client configured for the development extension ID
+- A Chrome Extension OAuth client configured for the local unpacked extension ID
 
 ### Install dependencies
 
@@ -140,7 +141,7 @@ npm run configure:oauth -- "YOUR_CHROME_EXTENSION_CLIENT_ID.apps.googleuserconte
 npm run build
 ```
 
-The Chrome Extension OAuth client must be registered for the extension ID shown in `chrome://extensions`. For a public store release, use the Chrome Web Store item ID instead; see [the public release checklist](docs/PUBLIC_RELEASE_CHECKLIST.md).
+The Chrome Extension OAuth client must be registered for the extension ID shown in `chrome://extensions`. Unpacked extension IDs can differ between computers, so a manual user may need to create a personal Chrome Extension OAuth client and run the configuration command above. See [the manual installation guide](docs/MANUAL_INSTALL.md).
 
 ### Load the extension
 
@@ -152,15 +153,11 @@ The Chrome Extension OAuth client must be registered for the extension ID shown 
 6. Connect Gmail, approve the requested `gmail.modify` access, and run a metadata scan.
 7. The Block action requests the additional `gmail.settings.basic` permission only when you use it.
 
-### Useful commands
+### Build commands
 
 ```powershell
 npm run dev          # Start the Vite development server
-npm run build        # Type-check and create the production extension bundle
-npm run lint         # Run ESLint
-npm run typecheck    # Run TypeScript project checks
-npm test             # Run the Vitest suite
-npm run test:watch   # Keep Vitest running during development
+npm run build        # Create the production extension bundle
 ```
 
 ## Gmail permissions
@@ -175,17 +172,17 @@ npm run test:watch   # Keep Vitest running during development
 | Gmail API host access | Call Gmail REST endpoints from the extension |
 | Optional HTTPS origin access | Send a confirmed RFC one-click unsubscribe request |
 
-Both Gmail scopes are restricted Google scopes. Development users can be added as OAuth test users; public users require a production OAuth configuration and Google's verification process. See [Choose Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) and [PUBLIC_RELEASE_CHECKLIST.md](docs/PUBLIC_RELEASE_CHECKLIST.md).
+Both Gmail scopes are restricted Google scopes. For manual installation, each user can configure a personal Google Cloud project and Chrome Extension OAuth client for their local extension ID. See [Choose Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) and [MANUAL_INSTALL.md](docs/MANUAL_INSTALL.md).
 
 ## Safety model
 
 The safety contract is treated as product architecture, not UI copy:
 
 - Permanent deletion endpoints are not implemented.
-- Scanning, preview, and automatic rules cannot modify Gmail.
+- Scanning, analysis, and automatic rules cannot modify Gmail.
 - Automatic rules stop at the Review label.
 - Protected messages override cleanup signals.
-- The selected message IDs must match the preview proof exactly.
+- The selected message IDs must match the confirmation proof exactly.
 - A durable journal checkpoint is written before a Gmail write begins.
 - Trash requires a separate confirmation.
 - Blocking affects future mail from an exact sender; it does not silently rewrite existing messages.
@@ -193,30 +190,19 @@ The safety contract is treated as product architecture, not UI copy:
 
 Read the complete contract in [docs/SAFETY_CONTRACT.md](docs/SAFETY_CONTRACT.md).
 
-## Testing and current status
+## Release and distribution
 
-The current development build has automated coverage for safety decisions, rule precedence, unsubscribe eligibility and fallbacks, Gmail filter creation and deduplication, lint, type checking, and production bundling. The latest test notes are in [docs/QA_REPORT.md](docs/QA_REPORT.md).
+The project is distributed from GitHub rather than the Chrome Web Store:
 
-Still required before a public launch:
-
-- Real-account tests with large mailboxes and token revocation.
-- OAuth verification for the restricted Gmail scopes.
-- Chrome Web Store privacy, Limited Use, support, and store review requirements.
-- A second-account test of connection, scan resume, Review labeling, unsubscribe fallback, Block filter creation, disconnect, and local-data deletion.
+- Users download the release ZIP and load the extracted `dist/` folder through `chrome://extensions`.
+- Manual OAuth configuration is required when the local extension ID does not match the bundled OAuth client.
+- No Chrome Web Store developer account or store installation is required.
+- Gmail-derived data remains local to the user's Chrome profile.
 
 ## Contributing
 
-Sweeping Mail is still an internal development preview. Small, focused changes are easiest to review. Before opening a pull request, run:
+Contributions should preserve the local-first privacy model, explicit user confirmations, and exact-sender safety boundaries. Never commit OAuth credential JSON, private keys, `.env` files, tokens, mailbox exports, or personal scan data.
 
-```powershell
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
+## Distribution and project status
 
-Please avoid committing OAuth credential JSON, private keys, `.env` files, tokens, mailbox exports, or personal scan data.
-
-## License
-
-This repository is fully opensource so feel free to use it for any purpose.
+Sweeping Mail is a complete manual-install Chrome extension distributed through GitHub Releases. It is not listed in the Chrome Web Store. Licensing and contribution terms remain controlled by the repository owner.
