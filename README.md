@@ -10,10 +10,9 @@
 
 <p align="center">
   <a href="https://github.com/Waqar-743/SweepingMail/releases"><img src="https://img.shields.io/github/v/release/Waqar-743/SweepingMail?include_prereleases&label=release" alt="Latest release" /></a>
-  <img src="https://img.shields.io/badge/status-under%20development-f0a14a" alt="Under development" />
+  <a href="https://waqar-743.github.io/SweepingMail/"><img src="https://img.shields.io/badge/website-live-6f962e" alt="Live website" /></a>
+  <img src="https://img.shields.io/badge/distribution-manual%20Chrome%20install-ef7618" alt="Manual Chrome installation" />
 </p>
-
-> Sweeping Mail is under active development. This is an internal developer preview and has not yet completed Google OAuth verification or real-account release QA.
 
 ## The idea
 
@@ -22,6 +21,8 @@ Most inbox-cleaning tools begin with a number: how many messages can be removed.
 The extension turns Gmail metadata into a local, explainable workspace. It shows mailbox totals, scans message headers, groups real senders and mailing lists, applies deterministic cleanup rules, and places recommendations into a review queue. The user remains the final decision-maker. There is no backend inbox, no advertising profile, no AI dependency, and no permanent-delete button.
 
 The visual language follows the same principle. The squirrel mascot is a small guide rather than a warning sign: curious, practical, and carrying the tools needed to make a messy inbox feel manageable.
+
+Visit the [Sweeping Mail website](https://waqar-743.github.io/SweepingMail/) for the full product story, privacy explanation, and visual installation guide.
 
 ## What works today
 
@@ -105,16 +106,17 @@ SweepingMail/
 │   └── unsubscribe/           # Header detection, grouping, and actions
 ├── docs/
 │   ├── IMPLEMENTATION_PLAN.md
-│   ├── PUBLIC_RELEASE_CHECKLIST.md
+│   ├── MANUAL_INSTALL.md
 │   ├── QA_REPORT.md
 │   └── SAFETY_CONTRACT.md
 ├── img/                       # Public brand illustrations used by project docs
+├── website/                   # SEO-ready GitHub Pages website
 ├── scripts/configure-oauth.mjs
 ├── package.json
 └── README.md
 ```
 
-## Installation and development
+## Manual installation and development
 
 ### Requirements
 
@@ -122,7 +124,7 @@ SweepingMail/
 - npm
 - Google Chrome 116 or newer
 - A Google Cloud project with the Gmail API enabled
-- A Chrome Extension OAuth client configured for the development extension ID
+- A Chrome Extension OAuth client configured for the local unpacked extension ID
 
 ### Install dependencies
 
@@ -141,7 +143,7 @@ npm run configure:oauth -- "YOUR_CHROME_EXTENSION_CLIENT_ID.apps.googleuserconte
 npm run build
 ```
 
-The Chrome Extension OAuth client must be registered for the extension ID shown in `chrome://extensions`. For a public store release, use the Chrome Web Store item ID instead; see [the public release checklist](docs/PUBLIC_RELEASE_CHECKLIST.md).
+The Chrome Extension OAuth client must be registered for the extension ID shown in `chrome://extensions`. Unpacked extension IDs can differ between computers, so a manual user may need to create a personal Chrome Extension OAuth client and run the configuration command above. See [the manual installation guide](docs/MANUAL_INSTALL.md).
 
 ### Load the extension
 
@@ -176,7 +178,7 @@ npm run test:watch   # Keep Vitest running during development
 | Gmail API host access | Call Gmail REST endpoints from the extension |
 | Optional HTTPS origin access | Send a confirmed RFC one-click unsubscribe request |
 
-Both Gmail scopes are restricted Google scopes. Development users can be added as OAuth test users; public users require a production OAuth configuration and Google's verification process. See [Choose Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) and [PUBLIC_RELEASE_CHECKLIST.md](docs/PUBLIC_RELEASE_CHECKLIST.md).
+Both Gmail scopes are restricted Google scopes. For manual installation, each user can configure a personal Google Cloud project and Chrome Extension OAuth client for their local extension ID. See [Choose Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) and [MANUAL_INSTALL.md](docs/MANUAL_INSTALL.md).
 
 ## Safety model
 
@@ -194,20 +196,20 @@ The safety contract is treated as product architecture, not UI copy:
 
 Read the complete contract in [docs/SAFETY_CONTRACT.md](docs/SAFETY_CONTRACT.md).
 
-## Testing and current status
+## Testing and release status
 
-The current development build has automated coverage for safety decisions, rule precedence, unsubscribe eligibility and fallbacks, Gmail filter creation and deduplication, lint, type checking, and production bundling. The latest test notes are in [docs/QA_REPORT.md](docs/QA_REPORT.md).
+The complete manual-distribution build has automated coverage for safety decisions, rule precedence, unsubscribe eligibility and fallbacks, Gmail filter creation and deduplication, lint, type checking, and production bundling. The latest test notes are in [docs/QA_REPORT.md](docs/QA_REPORT.md).
 
-Still required before a public launch:
+The project is distributed from GitHub rather than the Chrome Web Store:
 
-- Real-account tests with large mailboxes and token revocation.
-- OAuth verification for the restricted Gmail scopes.
-- Chrome Web Store privacy, Limited Use, support, and store review requirements.
-- A second-account test of connection, scan resume, Review labeling, unsubscribe fallback, Block filter creation, disconnect, and local-data deletion.
+- Users download the release ZIP and load the extracted `dist/` folder through `chrome://extensions`.
+- Manual OAuth configuration is required when the local extension ID does not match the bundled OAuth client.
+- No Chrome Web Store developer account or store installation is required.
+- Gmail-derived data remains local to the user's Chrome profile.
 
 ## Contributing
 
-Sweeping Mail is still an internal development preview. Small, focused changes are easiest to review. Before opening a pull request, run:
+Small, focused changes are easiest to review. Before opening a pull request, run:
 
 ```powershell
 npm run lint
@@ -218,6 +220,6 @@ npm run build
 
 Please avoid committing OAuth credential JSON, private keys, `.env` files, tokens, mailbox exports, or personal scan data.
 
-## License and project status
+## Distribution and project status
 
-This repository is currently a public development preview while the product boundary, privacy documentation, and Google verification path are completed. Licensing and contribution terms will be finalized before the public release.
+Sweeping Mail is a complete manual-install Chrome extension distributed through GitHub Releases. It is not listed in the Chrome Web Store. Licensing and contribution terms remain controlled by the repository owner.

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweeping Mail — Free, Private Gmail Cleaner Chrome Extension</title>
+    <meta name="description" content="Free, privacy-first Gmail cleaner for Chrome. Scan metadata locally, review cleanup suggestions, unsubscribe from lists, and block repeat senders." />
+    <meta name="keywords" content="Gmail cleaner extension, free Gmail cleanup tool, Chrome email organizer, unsubscribe Gmail newsletters, block Gmail senders, privacy-first inbox cleaner, Gmail metadata scanner, bulk email cleanup" />
+    <meta name="author" content="Waqar Ahmed" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#30481f" />
+    <link rel="canonical" href="https://waqar-743.github.io/SweepingMail/" />
+    <link rel="icon" type="image/webp" href="assets/SweepMail-logo.webp" />
+    <link rel="apple-touch-icon" href="assets/SweepMail-logo.webp" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sweeping Mail" />
+    <meta property="og:title" content="Sweeping Mail — A private Gmail cleaner that keeps you in control" />
+    <meta property="og:description" content="Understand the inbox first. Then review, unsubscribe, block, and clean Gmail with a local-first Chrome extension." />
+    <meta property="og:url" content="https://waqar-743.github.io/SweepingMail/" />
+    <meta property="og:image" content="https://waqar-743.github.io/SweepingMail/assets/SweepMail-logo.webp" />
+    <meta property="og:image:alt" content="Sweeping Mail squirrel carrying a broom and envelopes" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sweeping Mail — Free, private Gmail cleanup" />
+    <meta name="twitter:description" content="A local-first Gmail cleaner extension for thoughtful inbox cleanup." />
+    <meta name="twitter:image" content="https://waqar-743.github.io/SweepingMail/assets/SweepMail-logo.webp" />
+    <link rel="stylesheet" href="site.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Sweeping Mail",
+            "alternateName": "SweepMail",
+            "applicationCategory": "BrowserApplication",
+            "applicationSubCategory": "Email productivity and Gmail cleanup",
+            "operatingSystem": "Google Chrome",
+            "description": "A free, privacy-first Gmail cleaner Chrome extension that scans email metadata locally, explains cleanup suggestions, groups mailing lists, and supports confirmed unsubscribe and sender blocking actions.",
+            "url": "https://waqar-743.github.io/SweepingMail/",
+            "downloadUrl": "https://github.com/Waqar-743/SweepingMail/releases/latest",
+            "codeRepository": "https://github.com/Waqar-743/SweepingMail",
+            "image": "https://waqar-743.github.io/SweepingMail/assets/SweepMail-logo.webp",
+            "author": {
+              "@type": "Person",
+              "name": "Waqar Ahmed",
+              "url": "https://github.com/Waqar-743"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Local Gmail metadata scanning",
+              "Explainable cleanup recommendations",
+              "Protected-message rules",
+              "Mailing-list unsubscribe detection",
+              "Exact-sender Gmail blocking",
+              "Durable local action history"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Sweeping Mail a free Gmail cleaner?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Sweeping Mail is available from GitHub at no cost and can be installed manually as an unpacked Chrome extension."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Sweeping Mail upload my email?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No application server receives your inbox. The extension requests approved Gmail metadata and keeps scan results, settings, and action records in local browser storage."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Sweeping Mail permanently delete Gmail messages?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Permanent Gmail deletion endpoints are intentionally not implemented. Cleanup recommendations stop at review and confirmed reversible actions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I install Sweeping Mail without the Chrome Web Store?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the release from GitHub, extract it, open chrome://extensions, enable Developer mode, choose Load unpacked, and select the extracted dist folder. Manual OAuth configuration may be required when the local extension ID differs."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Sweeping Mail home">
+          <img src="assets/SweepMail-logo.webp" alt="" />
+          <span>Sweeping Mail</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+          <span class="sr-only">Open navigation</span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#story">Story</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#install">Install</a>
+        </div>
+        <a class="nav-github" href="https://github.com/Waqar-743/SweepingMail" target="_blank" rel="noreferrer">
+          View on GitHub
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M8 6h6v6" /></svg>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker">A free, local-first Gmail cleaner for Chrome</p>
+          <h1>Make room in Gmail.<br /><span>Keep what matters.</span></h1>
+          <p class="hero-lede">
+            Sweeping Mail helps you understand a crowded inbox before you change it. Scan metadata locally, review every suggestion, leave unwanted lists, and block repeat senders without giving an app server your mailbox.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/Waqar-743/SweepingMail/releases/latest">
+              Download from GitHub
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 16h12" /></svg>
+            </a>
+            <a class="button button-secondary" href="#how-it-works">See how it thinks</a>
+          </div>
+        </div>
+        <div class="hero-stage" aria-label="Sweeping Mail mascot">
+          <div class="hero-sun"></div>
+          <img class="hero-mascot" src="assets/Running.webp" alt="Sweeping Mail squirrel running toward a cleaner inbox" />
+          <span class="mail-stroke stroke-one" aria-hidden="true"></span>
+          <span class="mail-stroke stroke-two" aria-hidden="true"></span>
+          <span class="mail-stroke stroke-three" aria-hidden="true"></span>
+        </div>
+        <div class="hero-proof" aria-label="Product principles">
+          <span>Metadata, not message bodies</span>
+          <span>Local browser storage</span>
+          <span>No permanent-delete API</span>
+        </div>
+      </section>
+
+      <section class="opening-story" id="story">
+        <p class="opening-line">
+          The inbox did not become overwhelming in one afternoon. It filled quietly: a receipt you needed, a newsletter you meant to read, a notification that arrived every day, and thousands of tiny decisions postponed until later.
+        </p>
+        <h2>
+          Sweeping Mail turns that pile into a
+          <span class="inline-scene"><img src="assets/Thinking.webp" alt="" /></span>
+          conversation you can understand.
+        </h2>
+        <p class="opening-support">
+          It reads only the Gmail metadata required to explain what is there. Then it protects important mail first, applies visible cleanup rules, and waits for you to decide what happens next.
+        </p>
+      </section>
+
+      <section class="feature-river" aria-label="Sweeping Mail capabilities">
+        <div class="river-line">
+          <span class="river-word">Scan</span>
+          <p>See real Gmail totals, senders, categories, dates, size estimates, attachments, and mailing-list headers.</p>
+          <img src="assets/Teaching.webp" alt="Squirrel explaining mailbox insights" />
+        </div>
+        <div class="river-line">
+          <span class="river-word">Protect</span>
+          <p>Keep starred, important, primary, recent, personal, sensitive, sent, draft, spam, and trash messages outside automatic cleanup suggestions.</p>
+          <img src="assets/Reading.webp" alt="Squirrel carefully reading protected mail" />
+        </div>
+        <div class="river-line">
+          <span class="river-word">Decide</span>
+          <p>Inspect exact-message reasons, preview the action, and confirm only when the recommendation feels right.</p>
+          <img src="assets/Pointing-thumb.webp" alt="Squirrel approving a careful inbox decision" />
+        </div>
+      </section>
+
+      <section class="journey" id="how-it-works">
+        <div class="journey-copy">
+          <p class="eyebrow">From noise to a clear next step</p>
+          <h2>The cleaner follows your pace.</h2>
+          <p>Nothing rushes from scan to deletion. Each chapter has one job, one boundary, and a saved checkpoint.</p>
+          <a class="text-link" href="https://github.com/Waqar-743/SweepingMail#how-the-experience-flows" target="_blank" rel="noreferrer">Read the technical workflow</a>
+        </div>
+        <div class="journey-scenes">
+          <article class="journey-scene scene-scan">
+            <div class="scene-copy">
+              <p>First, the map</p>
+              <h3>A metadata scan that can pause without forgetting.</h3>
+              <p>Every processed batch is stored in IndexedDB. Change sections, pause the work, or return later—the cleaner keeps its place.</p>
+            </div>
+            <img src="assets/At-Laptp.webp" alt="Squirrel reviewing Gmail metadata on a laptop" />
+          </article>
+          <article class="journey-scene scene-rules">
+            <div class="scene-copy">
+              <p>Then, the reasoning</p>
+              <h3>Rules explain themselves in plain language.</h3>
+              <p>Age, Gmail category, unread state, mailing-list evidence, sender frequency, and estimated size become visible reasons—not a hidden score.</p>
+            </div>
+            <img src="assets/Teaching.webp" alt="Squirrel presenting clear cleanup rules" />
+          </article>
+          <article class="journey-scene scene-review">
+            <div class="scene-copy">
+              <p>Finally, your decision</p>
+              <h3>Review, unsubscribe, or block with context.</h3>
+              <p>Selections are previewed exactly. Gmail changes are journaled locally. When one-click unsubscribe fails, the sender's secure manual page opens instead.</p>
+            </div>
+            <img src="assets/Achievement.webp" alt="Squirrel celebrating a carefully cleaned inbox" />
+          </article>
+        </div>
+      </section>
+
+      <section class="privacy-chapter" id="privacy">
+        <div class="privacy-visual">
+          <img src="assets/Yoga.webp" alt="Relaxed squirrel representing a calm and private inbox" />
+          <div class="privacy-ring ring-one"></div>
+          <div class="privacy-ring ring-two"></div>
+        </div>
+        <div class="privacy-copy">
+          <p class="eyebrow">Privacy is the architecture</p>
+          <h2>Your inbox stays between Chrome and Gmail.</h2>
+          <p class="privacy-lede">Sweeping Mail has no product account and no application backend that receives your messages. OAuth tokens stay in Chrome's identity cache. Metadata, settings, checkpoints, and action history stay in local browser storage.</p>
+          <dl class="privacy-list">
+            <div><dt>Message bodies</dt><dd>Not requested by the scanner</dd></div>
+            <div><dt>Permanent deletion</dt><dd>Not implemented</dd></div>
+            <div><dt>Human inbox review</dt><dd>Not part of the product</dd></div>
+            <div><dt>Advertising profile</dt><dd>Never created</dd></div>
+          </dl>
+          <a class="text-link" href="https://github.com/Waqar-743/SweepingMail/blob/main/docs/SAFETY_CONTRACT.md" target="_blank" rel="noreferrer">Read the safety contract</a>
+        </div>
+      </section>
+
+      <section class="possibility" aria-labelledby="possibility-title">
+        <div class="possibility-head">
+          <p class="eyebrow">One cleaner, different moments</p>
+          <h2 id="possibility-title">Open the panel when the inbox asks for attention.</h2>
+        </div>
+        <div class="accordion-rail">
+          <button class="accordion-panel is-active" type="button" aria-expanded="true">
+            <img src="assets/Hiii-doing.webp" alt="" />
+            <span class="accordion-label">Start gently</span>
+            <span class="accordion-copy">Connect Gmail and see live totals before running a deeper scan.</span>
+          </button>
+          <button class="accordion-panel" type="button" aria-expanded="false">
+            <img src="assets/Thinking.webp" alt="" />
+            <span class="accordion-label">Understand patterns</span>
+            <span class="accordion-copy">Discover which categories, lists, and repeat senders are shaping the mailbox.</span>
+          </button>
+          <button class="accordion-panel" type="button" aria-expanded="false">
+            <img src="assets/Reading.webp" alt="" />
+            <span class="accordion-label">Review carefully</span>
+            <span class="accordion-copy">Read the reason attached to each suggestion and leave protected mail untouched.</span>
+          </button>
+          <button class="accordion-panel" type="button" aria-expanded="false">
+            <img src="assets/Achievement.webp" alt="" />
+            <span class="accordion-label">Finish confidently</span>
+            <span class="accordion-copy">Confirm the exact action and keep a local record of what changed.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="founder-notes" aria-label="Notes from the creator">
+        <div class="notes-stage">
+          <img class="notes-portrait portrait-back" src="assets/Happy.webp" alt="" />
+          <img class="notes-portrait portrait-front" src="assets/Reading.webp" alt="" />
+        </div>
+        <div class="notes-copy">
+          <p class="eyebrow">Why I built it</p>
+          <div class="notes-slider" aria-live="polite">
+            <blockquote class="note is-active">“I wanted an inbox cleaner that could explain itself before asking for trust.”</blockquote>
+            <blockquote class="note">“The goal is not the biggest deletion number. It is a mailbox that feels useful again.”</blockquote>
+            <blockquote class="note">“Every safety rule exists because cleanup should never become regret.”</blockquote>
+          </div>
+          <p class="note-author">Waqar Ahmed, creator of Sweeping Mail</p>
+          <div class="note-controls">
+            <button class="note-button note-prev" type="button" aria-label="Previous note">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" /></svg>
+            </button>
+            <span class="note-index">1 / 3</span>
+            <button class="note-button note-next" type="button" aria-label="Next note">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="install" id="install">
+        <div class="install-intro">
+          <p class="eyebrow">Manual Chrome installation</p>
+          <h2>No store account. No waiting room.</h2>
+          <p>Download the complete extension from GitHub and load it directly in Chrome. The source is open for inspection, and the installation stays in your hands.</p>
+          <div class="install-actions">
+            <a class="button button-light" href="https://github.com/Waqar-743/SweepingMail/releases/latest">Download latest release</a>
+            <a class="button button-outline-light" href="https://github.com/Waqar-743/SweepingMail" target="_blank" rel="noreferrer">Browse source code</a>
+          </div>
+        </div>
+        <ol class="install-path">
+          <li><span>Download</span><p>Get the newest ZIP from GitHub Releases and extract it to a permanent folder.</p></li>
+          <li><span>Open Chrome</span><p>Visit <code>chrome://extensions</code> and switch on Developer mode.</p></li>
+          <li><span>Load unpacked</span><p>Choose the extracted <code>dist</code> folder. Pin Sweeping Mail from the toolbar.</p></li>
+          <li><span>Connect Gmail</span><p>Approve Gmail access. If Chrome reports a client-ID mismatch, create a Chrome Extension OAuth client for the displayed local extension ID and rebuild with the provided configuration command.</p></li>
+        </ol>
+        <div class="oauth-note">
+          <strong>Why the extra OAuth step can appear</strong>
+          <p>Unpacked extensions can receive different IDs on different computers. A Google OAuth client must match that exact Chrome extension ID. The repository includes a configuration script and a complete manual setup guide.</p>
+          <a href="https://github.com/Waqar-743/SweepingMail/blob/agent/storytelling-github-pages/docs/MANUAL_INSTALL.md#connect-gmail" target="_blank" rel="noreferrer">Open the OAuth instructions</a>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="faq-heading">
+          <p class="eyebrow">Questions before you connect</p>
+          <h2>A clear answer is part of the product.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Is Sweeping Mail a free Gmail cleaner?</summary>
+            <p>Yes. The extension is available from GitHub at no cost and is installed manually in Chrome. There is no paid product account.</p>
+          </details>
+          <details>
+            <summary>Does the extension download or upload my email bodies?</summary>
+            <p>The metadata scanner requests approved headers, labels, dates, sender information, and size estimates. It does not request normal message bodies, and no application backend receives your inbox.</p>
+          </details>
+          <details>
+            <summary>What happens when I press Unsubscribe?</summary>
+            <p>Sweeping Mail first looks for recognized unsubscribe headers. Verified one-click links receive the standard confirmed POST. If the sender rejects that request, its secure manual unsubscribe destination opens in a new tab.</p>
+          </details>
+          <details>
+            <summary>What does Block do in Gmail?</summary>
+            <p>After separate permission and confirmation, Sweeping Mail creates an exact-sender Gmail filter that moves future matching messages to Trash. Existing messages are not silently changed.</p>
+          </details>
+          <details>
+            <summary>Can I undo every cleanup action?</summary>
+            <p>Review actions preserve original labels in the local journal. Recovery remains possible while Gmail still retains the affected message. Permanent-delete endpoints are intentionally unavailable.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <img src="assets/SweepMail-logo.webp" alt="" />
+        <p>A lighter inbox starts with understanding it.</p>
+        <h2>Take the first careful sweep.</h2>
+        <div class="final-actions">
+          <a class="button button-primary" href="https://github.com/Waqar-743/SweepingMail/releases/latest">Download Sweeping Mail</a>
+          <a class="text-link" href="https://github.com/Waqar-743/SweepingMail" target="_blank" rel="noreferrer">Star the project on GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top">
+        <img src="assets/SweepMail-logo.webp" alt="" />
+        <span>Sweeping Mail</span>
+      </a>
+      <p>Designed and built by Waqar Ahmed for people who want a calmer Gmail inbox without handing it away.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Waqar-743/SweepingMail" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/Waqar-743/SweepingMail/releases" target="_blank" rel="noreferrer">Releases</a>
+        <a href="https://github.com/Waqar-743/SweepingMail/blob/main/docs/SAFETY_CONTRACT.md" target="_blank" rel="noreferrer">Safety</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <small>© <span id="year"></span> Sweeping Mail. Manual Chrome extension distribution.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

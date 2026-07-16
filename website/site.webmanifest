@@ -1,0 +1,17 @@
+{
+  "name": "Sweeping Mail",
+  "short_name": "SweepMail",
+  "description": "A free, privacy-first Gmail cleaner Chrome extension.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7efdc",
+  "theme_color": "#2f461f",
+  "icons": [
+    {
+      "src": "assets/SweepMail-logo.webp",
+      "sizes": "900x900",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
