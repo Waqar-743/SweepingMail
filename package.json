@@ -6,12 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "configure:oauth": "node scripts/configure-oauth.mjs",
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint ."
   },
   "dependencies": {
+    "@fontsource/fredoka": "^5.2.10",
+    "@fontsource/nunito-sans": "^5.2.7",
     "@phosphor-icons/react": "^2.1.10",
     "idb": "^8.0.3",
     "react": "^19.1.0",

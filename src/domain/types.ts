@@ -68,6 +68,7 @@ export interface AppSettings {
   theme: 'light' | 'dark' | 'system';
   reviewPeriodDays: 1 | 3 | 7 | 14;
   privacySafeManifest: boolean;
+  enabledRuleIds: string[];
   protection: ProtectionSettings;
 }
 
@@ -130,6 +131,8 @@ export interface ScanCheckpoint {
   query: string;
   nextPageToken?: string;
   analyzedCount: number;
+  estimatedTotal: number;
   uniqueMessageIds: string[];
+  skippedMessageIds: string[];
   retryCount: number;
 }

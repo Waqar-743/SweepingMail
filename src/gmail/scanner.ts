@@ -1,10 +1,11 @@
 import type { MessageMetadata, ScanCheckpoint } from '../domain/types';
-import { putMessages, putScan } from '../storage/database';
-import { getMessageMetadata, listMessages, type GmailMessageResource } from './api';
+import { getAllMessages, putMessages, putScan } from '../storage/database';
+import { getMessageMetadata, GmailApiError, listMessages, type GmailMessagePart, type GmailMessageResource } from './api';
 
 export interface ScanProgress {
   analyzed: number;
   discovered: number;
+  estimatedTotal: number;
   phase: 'listing' | 'fetching_metadata' | 'complete';
 }
 
@@ -16,37 +17,65 @@ export async function runMetadataScan(
     maxPages?: number;
   } = {},
 ): Promise<ScanCheckpoint> {
-  const seen = new Set(checkpoint.uniqueMessageIds);
-  let current: ScanCheckpoint = { ...checkpoint, status: 'running' };
+  const processed = new Set(checkpoint.uniqueMessageIds ?? []);
+  const skipped = new Set(checkpoint.skippedMessageIds ?? []);
+  let current: ScanCheckpoint = {
+    ...checkpoint,
+    estimatedTotal: checkpoint.estimatedTotal ?? checkpoint.analyzedCount,
+    skippedMessageIds: [...skipped],
+    status: 'running',
+  };
   let pages = 0;
 
   try {
     do {
       options.signal?.throwIfAborted();
       const page = await listMessages(current.query, current.nextPageToken, options.signal);
-      const ids = (page.messages ?? []).map((item) => item.id).filter((id) => !seen.has(id));
-      ids.forEach((id) => seen.add(id));
-      options.onProgress?.({ analyzed: current.analyzedCount, discovered: seen.size, phase: 'listing' });
+      const listedIds = (page.messages ?? []).map((item) => item.id);
+      const ids = listedIds.filter((id) => !processed.has(id) && !skipped.has(id));
+      current = {
+        ...current,
+        estimatedTotal: Math.max(current.estimatedTotal, page.resultSizeEstimate ?? 0, processed.size + ids.length),
+        updatedAt: new Date().toISOString(),
+      };
+      await putScan(current);
+      options.onProgress?.({ analyzed: current.analyzedCount, discovered: processed.size + ids.length, estimatedTotal: current.estimatedTotal, phase: 'listing' });
 
-      for (let index = 0; index < ids.length; index += 5) {
+      for (let index = 0; index < ids.length; index += 10) {
         options.signal?.throwIfAborted();
-        const group = ids.slice(index, index + 5);
-        const resources = await Promise.all(group.map((id) => getMessageMetadata(id, options.signal)));
+        const group = ids.slice(index, index + 10);
+        const results = await Promise.allSettled(group.map((id) => getMessageMetadata(id, options.signal)));
+        const resources: GmailMessageResource[] = [];
+        results.forEach((result, resultIndex) => {
+          if (result.status === 'fulfilled') {
+            resources.push(result.value);
+            processed.add(group[resultIndex]);
+            return;
+          }
+          if (result.reason instanceof DOMException && result.reason.name === 'AbortError') throw result.reason;
+          if (result.reason instanceof GmailApiError && result.reason.status === 404) {
+            skipped.add(group[resultIndex]);
+            return;
+          }
+          throw result.reason;
+        });
         await putMessages(resources.map(toMessageMetadata));
         current = {
           ...current,
-          analyzedCount: current.analyzedCount + resources.length,
-          uniqueMessageIds: [...seen],
+          analyzedCount: processed.size,
+          uniqueMessageIds: [...processed],
+          skippedMessageIds: [...skipped],
           updatedAt: new Date().toISOString(),
         };
         await putScan(current);
-        options.onProgress?.({ analyzed: current.analyzedCount, discovered: seen.size, phase: 'fetching_metadata' });
+        options.onProgress?.({ analyzed: current.analyzedCount, discovered: processed.size + Math.max(0, ids.length - index - group.length), estimatedTotal: current.estimatedTotal, phase: 'fetching_metadata' });
       }
 
       current = {
         ...current,
         nextPageToken: page.nextPageToken,
-        uniqueMessageIds: [...seen],
+        uniqueMessageIds: [...processed],
+        skippedMessageIds: [...skipped],
         updatedAt: new Date().toISOString(),
       };
       await putScan(current);
@@ -55,18 +84,20 @@ export async function runMetadataScan(
 
     if (!current.nextPageToken) current = { ...current, status: 'completed' };
     else current = { ...current, status: 'paused' };
+    await enrichInteractionSignals();
     await putScan(current);
-    options.onProgress?.({ analyzed: current.analyzedCount, discovered: seen.size, phase: 'complete' });
+    options.onProgress?.({ analyzed: current.analyzedCount, discovered: processed.size, estimatedTotal: current.estimatedTotal, phase: 'complete' });
     return current;
   } catch (error) {
     const cancelled = error instanceof DOMException && error.name === 'AbortError';
-    current = { ...current, status: cancelled ? 'cancelled' : 'failed', updatedAt: new Date().toISOString() };
+    current = { ...current, status: cancelled ? 'paused' : 'failed', updatedAt: new Date().toISOString() };
+    await enrichInteractionSignals();
     await putScan(current);
     throw error;
   }
 }
 
-export function createScanCheckpoint(query = '-in:trash -in:spam'): ScanCheckpoint {
+export function createScanCheckpoint(query = '-in:trash -in:spam -label:SweepingMail/Review'): ScanCheckpoint {
   const timestamp = new Date().toISOString();
   return {
     id: crypto.randomUUID(),
@@ -75,9 +106,37 @@ export function createScanCheckpoint(query = '-in:trash -in:spam'): ScanCheckpoi
     status: 'running',
     query,
     analyzedCount: 0,
+    estimatedTotal: 0,
     uniqueMessageIds: [],
+    skippedMessageIds: [],
     retryCount: 0,
   };
+}
+
+async function enrichInteractionSignals(): Promise<void> {
+  const messages = await getAllMessages();
+  const senderTotals = new Map<string, { total: number; unread: number }>();
+  const threadsWithSent = new Set(messages.filter((message) => message.labelIds.includes('SENT')).map((message) => message.threadId));
+
+  for (const message of messages) {
+    const current = senderTotals.get(message.senderAddress) ?? { total: 0, unread: 0 };
+    current.total += 1;
+    if (message.labelIds.includes('UNREAD')) current.unread += 1;
+    senderTotals.set(message.senderAddress, current);
+  }
+
+  await putMessages(messages.map((message) => {
+    const sender = senderTotals.get(message.senderAddress) ?? { total: 1, unread: 0 };
+    return {
+      ...message,
+      interaction: {
+        senderMessageCount: sender.total,
+        senderUnreadRatio: sender.unread / sender.total,
+        userReplied: !message.labelIds.includes('SENT') && threadsWithSent.has(message.threadId),
+        frequentlyOpened: false,
+      },
+    };
+  }));
 }
 
 function toMessageMetadata(resource: GmailMessageResource): MessageMetadata {
@@ -85,7 +144,7 @@ function toMessageMetadata(resource: GmailMessageResource): MessageMetadata {
     (resource.payload?.headers ?? []).map((header) => [header.name.toLowerCase(), header.value]),
   );
   const sender = parseSender(headers.get('from') ?? '');
-  const filenames = resource.payload?.parts?.map((part) => part.filename).filter(Boolean) ?? [];
+  const hasAttachment = containsAttachment(resource.payload?.parts ?? []);
   return {
     id: resource.id,
     threadId: resource.threadId,
@@ -95,7 +154,7 @@ function toMessageMetadata(resource: GmailMessageResource): MessageMetadata {
     receivedAt: new Date(Number(resource.internalDate ?? Date.now())).toISOString(),
     labelIds: resource.labelIds ?? [],
     estimatedSize: resource.sizeEstimate ?? 0,
-    hasAttachment: filenames.length > 0,
+    hasAttachment,
     headers: {
       listId: headers.get('list-id'),
       listUnsubscribe: headers.get('list-unsubscribe'),
@@ -106,6 +165,10 @@ function toMessageMetadata(resource: GmailMessageResource): MessageMetadata {
       dkimSignature: headers.get('dkim-signature'),
     },
   };
+}
+
+function containsAttachment(parts: GmailMessagePart[]): boolean {
+  return parts.some((part) => Boolean(part.filename) || containsAttachment(part.parts ?? []));
 }
 
 function parseSender(value: string): { name: string; address: string } {

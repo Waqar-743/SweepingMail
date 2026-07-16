@@ -4,11 +4,29 @@
   "description": "Review, restore, and safely clean Gmail without permanent deletion.",
   "version": "0.1.0",
   "minimum_chrome_version": "116",
-  "permissions": ["identity", "sidePanel", "storage"],
-  "host_permissions": ["https://gmail.googleapis.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "identity",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://gmail.googleapis.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
   "oauth2": {
-    "client_id": "REPLACE_WITH_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
-    "scopes": ["https://www.googleapis.com/auth/gmail.modify"]
+    "client_id": "53402314716-jkdbdahe3u31so43ueook11a312fqf95.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.modify",
+      "https://www.googleapis.com/auth/gmail.settings.basic"
+    ]
   },
   "background": {
     "service_worker": "assets/service-worker.js",
@@ -16,6 +34,12 @@
   },
   "action": {
     "default_title": "Open Sweeping Mail",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
     "default_popup": "popup.html"
   },
   "side_panel": {
