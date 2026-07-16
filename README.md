@@ -205,4 +205,4 @@ Contributions should preserve the local-first privacy model, explicit user confi
 
 ## Distribution and project status
 
-Sweeping Mail is a complete manual-install Chrome extension distributed through GitHub Releases. It is not listed in the Chrome Web Store. Licensing and contribution terms remain controlled by the repository owner.
+Sweeping Mail is a complete manual-install Chrome extension distributed through GitHub Releases. It is not listed in the Chrome Web Store. Licensing and contribution terms remain controlled by Waqar Ahmed.
