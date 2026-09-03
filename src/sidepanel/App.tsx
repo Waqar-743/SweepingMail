@@ -419,7 +419,6 @@ function RulesSection({ settings, dataVersion, onChange }: { settings: AppSettin
     <section className="content-stack">
       <div className="section-intro">
         <div><p className="eyebrow">Deterministic, explainable</p><h2 className="section-title">Default cleanup recipes</h2><p className="section-copy">A recipe needs multiple positive signals. Protection rules always run first.</p></div>
-        <button className="button-secondary" disabled title="Available in the advanced-rules release gate"><Plus size={16} weight="bold" />New rule</button>
       </div>
       <div className="rule-list">
         {DEFAULT_RULES.map((rule, index) => (
@@ -630,7 +629,7 @@ function HistorySection({ refreshKey }: { refreshKey: number }) {
   if (actions.length === 0) return <EmptyState icon={ClockCounterClockwise} title="No cleanup actions yet" copy="Every journaled Review, archive, Trash, and restore action will appear here with its local recovery record." />;
   return (
     <section className="content-stack">
-      <div className="section-intro"><div><p className="eyebrow">Local action journal</p><h2 className="section-title">Recovery starts with a complete record</h2></div><button className="button-secondary"><Export size={16} />Export manifest</button></div>
+      <div className="section-intro"><div><p className="eyebrow">Local action journal</p><h2 className="section-title">Recovery starts with a complete record</h2></div><button className="button-secondary" onClick={() => downloadText('sweeping-mail-journal.json', JSON.stringify(actions, null, 2))}><Export size={16} />Export manifest</button></div>
       <div className="history-list">
         {actions.map((action) => (
           <article className="history-row" key={action.id}>
