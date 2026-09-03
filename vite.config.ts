@@ -4,7 +4,25 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      // Chrome-extension project: there is no index.html, so serve the side
+      // panel at the dev-server root for the managed preview.
+      name: 'dev-root-sidepanel',
+      configureServer(server) {
+        server.middlewares.use((request, _response, next) => {
+          if (request.url === '/') request.url = '/sidepanel.html';
+          next();
+        });
+      },
+    },
+  ],
+  server: {
+    port: 3000,
+    strictPort: true,
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
