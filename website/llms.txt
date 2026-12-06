@@ -1,0 +1,29 @@
+# Sweeping Mail
+
+> Free, open-source, privacy-first Gmail cleaner Chrome extension by Waqar Ahmed. Scan inbox metadata locally in IndexedDB, review explainable bulk cleanup suggestions, one-click unsubscribe from newsletters (RFC 8058), and block repeat senders with exact-sender Gmail filters—with zero backend servers and no permanent-delete API.
+
+## Official Links
+
+- Website: https://waqar-743.github.io/SweepingMail/
+- GitHub Repository: https://github.com/Waqar-743/SweepingMail
+- Latest Release: https://github.com/Waqar-743/SweepingMail/releases/latest
+- All Releases: https://github.com/Waqar-743/SweepingMail/releases
+- Manual Installation & OAuth Guide: https://github.com/Waqar-743/SweepingMail/blob/main/docs/MANUAL_INSTALL.md
+- Safety & Privacy Contract: https://github.com/Waqar-743/SweepingMail/blob/main/docs/SAFETY_CONTRACT.md
+- Issue Tracker: https://github.com/Waqar-743/SweepingMail/issues
+
+## Core Capabilities
+
+- **Local Gmail Metadata Scanner**: Reads approved headers, labels, dates, sender details, attachments, and storage size estimates without requesting normal message bodies. Stores durable scan checkpoints in Chrome IndexedDB.
+- **Explainable Cleanup Rules**: Deterministic rules explain every bulk cleanup suggestion in plain language while protecting starred, important, primary, recent, personal, sensitive, sent, draft, spam, and trash messages.
+- **Newsletter Unsubscribe (RFC 8058)**: Detects `List-ID` and `List-Unsubscribe` headers, sends confirmed RFC 8058 one-click POST requests, and falls back to the sender's secure HTTPS manual unsubscribe page when needed.
+- **Exact-Sender Gmail Blocking**: Creates an explicit, user-confirmed Gmail filter moving future matching mail from a repeat sender to Trash without silently modifying existing messages.
+- **Reversible Safety Architecture**: Permanent Gmail deletion endpoints are intentionally not implemented. Review actions preserve original labels in a local recovery journal.
+
+## Creator & Related Local-First Tools
+
+- Creator: Waqar Ahmed — https://waqarahmed.live/
+- GitHub Profile: https://github.com/Waqar-743
+- RecordFlow (Free Local-First Windows Screen Recorder): https://waqar-743.github.io/RecordFlow/
+- SnapNote (Private Local-First Windows Clipboard & Notes App): https://waqar-743.github.io/SnapNote/
+- Monk Mode (Free Deep-Work Focus App & Website Blocker): https://waqar-743.github.io/MonkMode/

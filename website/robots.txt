@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /404.html
 
 Sitemap: https://waqar-743.github.io/SweepingMail/sitemap.xml

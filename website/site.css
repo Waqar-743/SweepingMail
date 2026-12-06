@@ -609,6 +609,21 @@ main {
   color: var(--orange-deep);
 }
 
+.inline-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 200ms ease;
+}
+
+.inline-link:hover {
+  color: var(--orange-deep);
+}
+
+.site-footer .inline-link:hover {
+  color: var(--yellow);
+}
+
 .journey-scenes {
   position: relative;
   display: grid;

@@ -1,9 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://waqar-743.github.io/SweepingMail/</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://waqar-743.github.io/SweepingMail/assets/SweepMail-logo.webp</image:loc>
+      <image:title>Sweeping Mail — Free, Private Gmail Cleaner Chrome Extension</image:title>
+      <image:caption>Sweeping Mail squirrel mascot carrying a broom and envelopes for local-first Gmail cleanup</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://waqar-743.github.io/SweepingMail/assets/Running.webp</image:loc>
+      <image:title>Sweeping Mail Inbox Cleanup Mascot</image:title>
+      <image:caption>Sweeping Mail squirrel mascot running toward a cleaner, clutter-free Gmail inbox</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://waqar-743.github.io/SweepingMail/assets/At-Laptp.webp</image:loc>
+      <image:title>Local Gmail Metadata Scanner with IndexedDB Checkpoints</image:title>
+      <image:caption>Sweeping Mail squirrel reviewing local Gmail metadata scan checkpoints on a laptop</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://waqar-743.github.io/SweepingMail/assets/Teaching.webp</image:loc>
+      <image:title>Explainable Gmail Cleanup Rules</image:title>
+      <image:caption>Sweeping Mail squirrel presenting deterministic Gmail cleanup rules and sender groupings</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://waqar-743.github.io/SweepingMail/assets/Yoga.webp</image:loc>
+      <image:title>Privacy-First Local Gmail Architecture</image:title>
+      <image:caption>Relaxed Sweeping Mail squirrel representing a calm, local-first, private Gmail inbox</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://waqar-743.github.io/SweepingMail/assets/Achievement.webp</image:loc>
+      <image:title>Reversible Bulk Unsubscribe and Gmail Cleanup</image:title>
+      <image:caption>Sweeping Mail squirrel celebrating a cleanly organized Gmail inbox</image:caption>
+    </image:image>
   </url>
 </urlset>

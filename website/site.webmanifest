@@ -1,9 +1,13 @@
 {
-  "name": "Sweeping Mail",
+  "id": "/SweepingMail/",
+  "name": "Sweeping Mail — Free Private Gmail Cleaner",
   "short_name": "SweepMail",
-  "description": "A free, privacy-first Gmail cleaner Chrome extension.",
+  "description": "Free, open-source, privacy-first Gmail cleaner Chrome extension to scan inbox metadata locally, bulk unsubscribe newsletters, and block repeat senders.",
+  "lang": "en",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "categories": ["productivity", "utilities"],
   "background_color": "#f7efdc",
   "theme_color": "#2f461f",
   "icons": [
