@@ -109,6 +109,7 @@ SweepingMail/
 │   ├── MANUAL_INSTALL.md
 │   └── SAFETY_CONTRACT.md
 ├── img/                       # Public brand illustrations used by project docs
+├── website/                   # SEO-ready GitHub Pages website
 ├── scripts/configure-oauth.mjs
 ├── package.json
 └── README.md
